@@ -24,6 +24,30 @@
           "value": "统一的对象计数说明各附加滤子及其权重如何影响 Ehrhart 多项式。附加权重全为零时，保留预序多面体解释中的主块和统计量。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty preorder counts the single empty point and single empty object. At zero dilation the unassigned label orderings give the factorial contribution. At zero weights auxiliary blocks must be empty.",
+        "correspondence": {
+          "conclusion": "For every nonnegative integer dilation, the factorial times the lattice point count equals the sum in the magic basis with the stated finite fiber counts. Uniqueness gives the proposed combinatorial interpretation for each coefficient.",
+          "correspondence": "Coordinate budgets encode the actual dilates. The tagged principal and auxiliary owners and the mark at each cycle minimum encode the stated counting objects. The finite sums run through the ambient dimension.",
+          "definitions": "The order is reflexive and transitive. The polytope is the sum of the principal trimmed simplices plus the independently weighted trimmed simplices of nonempty upper sets. The objects use residual Hall demands and marked or colored permutation cycles.",
+          "hypotheses": "The relation is arbitrary subject to reflexivity and transitivity. All principal weights are one and each additional nonempty upward closed subset has an unrestricted nonnegative integer weight.",
+          "reviewer": "site-review-5GntYC2BHGIMJ_1pfddOcI4TqDLZhfGyQYHaFIhCDjY",
+          "scope": "This target covers the preorder filter extension with all principal weights equal to one and all auxiliary filter weights nonnegative integers. When those auxiliary weights all vanish, the same construction recovers its interpretation for the preorder polytope.",
+          "source_statement": "Problem Six dot Four in Section Six, Further questions, on printed and PDF page twenty-five asks for a direct, natural interpretation of the factorial scaled magic coefficients and explicitly asks to extend it to preorder filter polytopes."
+        },
+        "dependencies": "The statements are anchored to the original request, the definitions on page two, the magic basis on page four, the residual Hall condition, and the principal and auxiliary factors. The source target itself imports Mathlib.",
+        "domains": "The coordinates and labels are two uses of the same finite ordinal. Relations are proposition valued, weights and dilation are natural numbers, and row allocations are real numbers with nonnegative entries.",
+        "evidence": {
+          "audit_sha256": "c12927111237831c3661d2f7b0a627ec54105ea93667b2ef5342f17c69ca1931",
+          "owner_pull_request": 1,
+          "proposal_sha256": "84ed9d5f2ceaa73ec84efbd3316034bded6075fbf2686112cbe0bebf6adb6622"
+        },
+        "nonvacuity": "Every finite size admits a reflexive transitive equality relation and the zero weight family. In one dimension a positive singleton filter weight adds a nonzero first magic coefficient.",
+        "preparer": "site-publication-209bdaff92432a411fe52131f7b4e0aaa3c044f8",
+        "reviewer": "site-review-5GntYC2BHGIMJ_1pfddOcI4TqDLZhfGyQYHaFIhCDjY",
+        "source_sha256": "b4556e680144572c22cf26b8dc259b0c115356166986fbebdb5303a438be553c",
+        "target_digest": "3a585e35b3734fba8d4708a3ca9a1b18d2f9a70052e354e77cccdd06e77f0b69"
+      },
       "source": {
         "authors": [
           "Warut Thawinrak"
@@ -34,7 +58,7 @@
         "revision": "209bdaff92432a411fe52131f7b4e0aaa3c044f8",
         "sha256": "b4556e680144572c22cf26b8dc259b0c115356166986fbebdb5303a438be553c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3a585e35b3734fba8d4708a3ca9a1b18d2f9a70052e354e77cccdd06e77f0b69"
     }
   }

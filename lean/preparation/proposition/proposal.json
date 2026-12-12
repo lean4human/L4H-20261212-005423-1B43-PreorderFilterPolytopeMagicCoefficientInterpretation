@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every preorder $\\tau$ on $[n]=\\{1,\\ldots,n\\}$ and every family of nonnegative integer weights $(v_J)_{J\\in\\mathcal F(\\tau)}$",
+      "id": "preorder-and-weights",
+      "lean_fragment": "∀ (n : ℕ) (τ : Fin n → Fin n → Prop),\n      (∀ x, τ x x) → (∀ x y z, τ x y → τ y z → τ x z) →\n      let isFilter := fun (J : Finset (Fin n)) =>\n        J.Nonempty ∧ ∀ x y, x ∈ J → τ x y → y ∈ J\n      ∀ (v : Finset (Fin n) → ℕ), (∀ J, ¬ isFilter J → v J = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\preceq_\\tau$ for the reflexive and transitive relation, $U(x)=\\{y:x\\preceq_\\tau y\\}$ for the principal filter of $x$, and $\\mathcal F(\\tau)$ for the nonempty upward-closed subsets. Put $\\Delta_I^0=\\operatorname{conv}(\\{0\\}\\cup\\{e_j:j\\in I\\})$. The Minkowski sum is\n$$\nQ_\\tau(\\mathbf 1,\\mathbf v)=\\sum_{x\\in[n]}\\Delta_{U(x)}^0+\n  \\sum_{J\\in\\mathcal F(\\tau)}v_J\\Delta_J^0 .\n$$\nThe principal and additional summands have separate indices even when their filters coincide.",
+      "id": "minkowski-slots",
+      "lean_fragment": "let Block := Fin n ⊕ Finset (Fin n)\n        let adjacent : Block → Fin n → Prop := fun block y =>\n          match block with\n          | Sum.inl x => τ x y\n          | Sum.inr J => y ∈ J\n        let weight : Block → ℕ := fun block =>\n          match block with\n          | Sum.inl _ => 1\n          | Sum.inr J => v J\n        let totalExtra := Finset.univ.sum v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The principal sum contains the origin and all coordinate unit vectors, so the dimension is $n$. For each integer $t\\ge 0$, the Ehrhart value counts the lattice points in the dilate.",
+      "id": "lattice-dilates",
+      "lean_fragment": "let ehrhartCount := fun (t : ℕ) =>\n          (Finset.univ.filter fun (point : Fin n → Fin (t * (n + totalExtra) + 1)) =>\n            ∃ row : Block → Fin n → ℝ,\n              (∀ block y, 0 ≤ row block y) ∧\n              (∀ block y, ¬ adjacent block y → row block y = 0) ∧\n              (∀ block, (Finset.univ.sum (row block)) ≤ (↑(t * weight block) : ℝ)) ∧\n              ∀ y, (Finset.univ.sum fun block => row block y) = (↑(point y).val : ℝ)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a set $H\\subseteq[n]$ of principal block names, with block size $k_x+1$ for each $x\\in H$ and $k_x\\ge1$. For every additional filter $J$, allow a block of size $a_J\\ge0$. Distribute the $n$ labels into these named blocks and an ordered list of unused labels.\n- For all $A\\subseteq H$ and $\\mathcal B\\subseteq\\mathcal F(\\tau)$, the sizes must satisfy\n$$\n\\sum_{x\\in A}k_x+\\sum_{J\\in\\mathcal B}a_J\n \\ \\le\\\n \\left|\\left(\\bigcup_{x\\in A} U(x)\\ \\cup\\!\n                 \\bigcup_{J\\in\\mathcal B}J\\right)\\setminus H\\right|.\n$$",
+      "id": "hall-blocks",
+      "lean_fragment": "let Owner := Fin n → Option Block\n        let blockSize := fun (owner : Owner) (block : Block) =>\n          (Finset.univ.filter fun (label : Fin n) => owner label = some block).card\n        let principalSize := fun (owner : Owner) x => blockSize owner (Sum.inl x)\n        let demand : Owner → Block → ℕ := fun owner block =>\n          match block with\n          | Sum.inl x => principalSize owner x - 1\n          | Sum.inr J => blockSize owner (Sum.inr J)\n        let hallAdmissible := fun (owner : Owner) =>\n          ∀ chosen : Finset Block,\n            chosen.sum (demand owner) ≤\n              (Finset.univ.filter fun (y : Fin n) =>\n                principalSize owner y = 0 ∧ ∃ block ∈ chosen, adjacent block y).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In a principal block, set aside its least label, distinguish one of the other labels, and permute the rest. Give each cycle $C$ of that permutation a mark in $\\{0,\\ldots,|C|\\}$.",
+      "id": "principal-and-unused-encoding",
+      "lean_fragment": "let isLeast := fun (owner : Owner) x (label : Fin n) =>\n          owner label = some (Sum.inl x) ∧\n            ∀ other, owner other = some (Sum.inl x) → label ≤ other\n        let cycle := fun (permutation : Equiv.Perm (Fin n)) (label : Fin n) =>\n          Finset.univ.filter fun (other : Fin n) =>\n            ∃ power : Fin n, (permutation ^ power.val) label = other\n        let objectCount := fun (i : ℕ) =>\n          (Finset.univ.filter fun\n            (object : Owner × (Fin n → Option (Fin n)) × Equiv.Perm (Fin n) ×\n              (Fin n → Fin (n + 1)) × (Fin n → Fin (totalExtra + 1))) =>\n            let (owner, distinguished, permutation, marks, colors) := object\n            let reserved := fun label =>\n              ∃ x, isLeast owner x label ∨ distinguished x = some label\n            hallAdmissible owner ∧\n              (∀ J, ¬ isFilter J → blockSize owner (Sum.inr J) = 0) ∧\n              (∀ x, match distinguished x with\n                | none => principalSize owner x = 0\n                | some label => owner label = some (Sum.inl x) ∧ ¬ isLeast owner x label) ∧\n              -- The images of the unused labels in increasing order encode their list.\n              (∀ label, owner (permutation label) = owner label ∧\n                (reserved label → permutation label = label)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give each cycle $C$ of that permutation a mark in $\\{0,\\ldots,|C|\\}$. In an additional block for $J$, permute all labels and give each cycle $C$ a mark in $\\{1,\\ldots,|C|\\}$ and a color in $\\{1,\\ldots,v_J\\}$. At weight zero the additional block is empty.",
+      "id": "cycle-decoration",
+      "lean_fragment": "(∀ label,\n                let members := cycle permutation label\n                if (∀ other ∈ members, label ≤ other) ∧ ¬ reserved label then\n                  match owner label with\n                  | none => marks label = 0 ∧ colors label = 0\n                  | some (Sum.inl _) => (marks label).val ≤ members.card ∧ colors label = 0\n                  | some (Sum.inr J) =>\n                    1 ≤ (marks label).val ∧ (marks label).val ≤ members.card ∧\n                      1 ≤ (colors label).val ∧ (colors label).val ≤ v J\n                else marks label = 0 ∧ colors label = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The statistic is $|H|$ plus the sum of all cycle marks. If $N_i$ counts the objects with statistic $i$",
+      "id": "statistic",
+      "lean_fragment": "(Finset.univ.filter fun (x : Fin n) => 0 < principalSize owner x).card +\n                (Finset.univ.sum fun (label : Fin n) => (marks label).val) = i).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $N_i$ counts the objects with statistic $i$, the target asserts\n$$\nn!\\,\\bigl|tQ_\\tau(\\mathbf 1,\\mathbf v)\\cap\\mathbb Z^n\\bigr|\n = \\sum_{i=0}^n N_i\\,t^i(1+t)^{n-i}\n \\qquad(t\\in\\mathbb Z_{\\ge0}).\n$$\nThese evaluations identify each $N_i$ with $n!\\,c_i$.",
+      "id": "magic-identity",
+      "lean_fragment": "∀ t : ℕ,\n          n.factorial * ehrhartCount t =\n            (Finset.range (n + 1)).sum fun i =>\n              objectCount i * t ^ i * (1 + t) ^ (n - i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-209bdaff92432a411fe52131f7b4e0aaa3c044f8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen rendition uses named blocks, Hall inequalities, and marked or colored cycles to state an exact count for every nonnegative integral dilation. The same objects specialize to the preorder polytope when auxiliary weights vanish.",
+      "credit": "Warut Thawinrak posed the question and proved magic positivity and the factor formulas. The revision two management record cites the fixed Trureturing theorem whose second conjunct proves the weighted preorder filter case through decorated permutation counts.",
+      "motivation": "Thawinrak asked for a direct count of the factorial scaled magic coefficients. The weighted filter family tests how adding nonempty upward closed subsets changes the interpretation while preserving the original specialization.",
+      "statement": "For every preorder $\\tau$ on $[n]=\\{1,\\ldots,n\\}$ and every family of nonnegative integer weights $(v_J)_{J\\in\\mathcal F(\\tau)}$, extend the combinatorial interpretation for preorder polytopes to $Q_\\tau(\\mathbf 1,\\mathbf v)$. In the magic expansion\n$$\n\\operatorname{Ehr}(Q_\\tau(\\mathbf 1,\\mathbf v),t)\n = \\sum_{i=0}^n c_i\\,t^i(1+t)^{n-i},\n$$\ngive a direct, natural combinatorial interpretation of $n!\\,c_i$ for every $0\\le i\\le n$. The construction should recover its interpretation for $Q_\\tau$ when all the additional weights are zero.",
+      "title": "Combinatorial interpretation of magic coefficients for preorder-filter polytopes with unit principal weights"
+    },
+    "zh": {
+      "contribution": "冻结目标以具名标号块、霍尔不等式以及带标记或颜色的循环表述每个非负整数伸缩的计数恒等式。附加权重全为零时，这一构造恢复预序多面体的解释。",
+      "credit": "沃鲁特·塔温拉克提出原问题，证明魔术正性并给出计数因子公式。第二版管理详情引用了 Trureturing 的固定上游定理，其第二个合取项以带装饰置换的计数证明加权预序滤子情形。",
+      "motivation": "塔温拉克提出用直接的组合计数解释阶乘倍的魔术系数。对非空向上封闭子集赋权，可以描述附加滤子如何改变这一计数，并保留全部附加权重为零时的原问题。",
+      "statement": "设 $\\tau$ 为 $[n]=\\{1,\\ldots,n\\}$ 上的任意预序，$(v_J)_{J\\in\\mathcal F(\\tau)}$ 为任意一族非负整数权重。把预序多面体的系数组合解释推广到 $Q_\\tau(\\mathbf 1,\\mathbf v)$。在魔术基展开\n$$\n\\operatorname{Ehr}(Q_\\tau(\\mathbf 1,\\mathbf v),t)\n = \\sum_{i=0}^n c_i\\,t^i(1+t)^{n-i}\n$$\n中，对每个 $0\\le i\\le n$ 的 $n!\\,c_i$ 给出直接、自然的组合解释。所有附加权重为零时，该构造应退化为它对 $Q_\\tau$ 的解释。",
+      "title": "主滤子权重全为一的预序滤子多面体魔术系数组合解释"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005423-1B43-PreorderFilterPolytopeMagicCoefficientInterpretation",
+  "review_scope": {
+    "boundary_cases": "The empty preorder counts the single empty point and single empty object. At zero dilation the unassigned label orderings give the factorial contribution. At zero weights auxiliary blocks must be empty.",
+    "correspondence": {
+      "conclusion": "For every nonnegative integer dilation, the factorial times the lattice point count equals the sum in the magic basis with the stated finite fiber counts. Uniqueness gives the proposed combinatorial interpretation for each coefficient.",
+      "correspondence": "Coordinate budgets encode the actual dilates. The tagged principal and auxiliary owners and the mark at each cycle minimum encode the stated counting objects. The finite sums run through the ambient dimension.",
+      "definitions": "The order is reflexive and transitive. The polytope is the sum of the principal trimmed simplices plus the independently weighted trimmed simplices of nonempty upper sets. The objects use residual Hall demands and marked or colored permutation cycles.",
+      "hypotheses": "The relation is arbitrary subject to reflexivity and transitivity. All principal weights are one and each additional nonempty upward closed subset has an unrestricted nonnegative integer weight.",
+      "reviewer": "site-review-5GntYC2BHGIMJ_1pfddOcI4TqDLZhfGyQYHaFIhCDjY",
+      "scope": "This target covers the preorder filter extension with all principal weights equal to one and all auxiliary filter weights nonnegative integers. When those auxiliary weights all vanish, the same construction recovers its interpretation for the preorder polytope.",
+      "source_statement": "Problem Six dot Four in Section Six, Further questions, on printed and PDF page twenty-five asks for a direct, natural interpretation of the factorial scaled magic coefficients and explicitly asks to extend it to preorder filter polytopes."
+    },
+    "dependencies": "The statements are anchored to the original request, the definitions on page two, the magic basis on page four, the residual Hall condition, and the principal and auxiliary factors. The source target itself imports Mathlib.",
+    "domains": "The coordinates and labels are two uses of the same finite ordinal. Relations are proposition valued, weights and dilation are natural numbers, and row allocations are real numbers with nonnegative entries.",
+    "nonvacuity": "Every finite size admits a reflexive transitive equality relation and the zero weight family. In one dimension a positive singleton filter weight adds a nonzero first magic coefficient.",
+    "preparer": "site-publication-209bdaff92432a411fe52131f7b4e0aaa3c044f8",
+    "reviewer": "site-review-5GntYC2BHGIMJ_1pfddOcI4TqDLZhfGyQYHaFIhCDjY",
+    "source_sha256": "b4556e680144572c22cf26b8dc259b0c115356166986fbebdb5303a438be553c",
+    "target_digest": "3a585e35b3734fba8d4708a3ca9a1b18d2f9a70052e354e77cccdd06e77f0b69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Warut Thawinrak"
+    ],
+    "locator": "Section Six, Problem Six dot Four, the extension to preorder-filter polytopes, page twenty-five",
+    "path": "README.md",
+    "prior_credit": "Thawinrak posed the extension and proved magic positivity in Theorem One. His formulas in Sections Four and Five supply the principal and additional filter factors used in the labelled-block model. The additional cycle colors implement the integer filter weights.",
+    "revision": "209bdaff92432a411fe52131f7b4e0aaa3c044f8",
+    "sha256": "b4556e680144572c22cf26b8dc259b0c115356166986fbebdb5303a438be553c"
+  },
+  "source_digest": "b4556e680144572c22cf26b8dc259b0c115356166986fbebdb5303a438be553c",
+  "sources": {
+    "README.md": {
+      "sha256": "b4556e680144572c22cf26b8dc259b0c115356166986fbebdb5303a438be553c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (τ : Fin n → Fin n → Prop),\n      (∀ x, τ x x) → (∀ x y z, τ x y → τ y z → τ x z) →\n      let isFilter := fun (J : Finset (Fin n)) =>\n        J.Nonempty ∧ ∀ x y, x ∈ J → τ x y → y ∈ J\n      ∀ (v : Finset (Fin n) → ℕ), (∀ J, ¬ isFilter J → v J = 0) →\n        let Block := Fin n ⊕ Finset (Fin n)\n        let adjacent : Block → Fin n → Prop := fun block y =>\n          match block with\n          | Sum.inl x => τ x y\n          | Sum.inr J => y ∈ J\n        let weight : Block → ℕ := fun block =>\n          match block with\n          | Sum.inl _ => 1\n          | Sum.inr J => v J\n        let totalExtra := Finset.univ.sum v\n        -- Each row gives one scaled coordinate simplex. Summing rows gives the dilate.\n        let ehrhartCount := fun (t : ℕ) =>\n          (Finset.univ.filter fun (point : Fin n → Fin (t * (n + totalExtra) + 1)) =>\n            ∃ row : Block → Fin n → ℝ,\n              (∀ block y, 0 ≤ row block y) ∧\n              (∀ block y, ¬ adjacent block y → row block y = 0) ∧\n              (∀ block, (Finset.univ.sum (row block)) ≤ (↑(t * weight block) : ℝ)) ∧\n              ∀ y, (Finset.univ.sum fun block => row block y) = (↑(point y).val : ℝ)).card\n        let Owner := Fin n → Option Block\n        let blockSize := fun (owner : Owner) (block : Block) =>\n          (Finset.univ.filter fun (label : Fin n) => owner label = some block).card\n        let principalSize := fun (owner : Owner) x => blockSize owner (Sum.inl x)\n        let demand : Owner → Block → ℕ := fun owner block =>\n          match block with\n          | Sum.inl x => principalSize owner x - 1\n          | Sum.inr J => blockSize owner (Sum.inr J)\n        let hallAdmissible := fun (owner : Owner) =>\n          ∀ chosen : Finset Block,\n            chosen.sum (demand owner) ≤\n              (Finset.univ.filter fun (y : Fin n) =>\n                principalSize owner y = 0 ∧ ∃ block ∈ chosen, adjacent block y).card\n        let isLeast := fun (owner : Owner) x (label : Fin n) =>\n          owner label = some (Sum.inl x) ∧\n            ∀ other, owner other = some (Sum.inl x) → label ≤ other\n        let cycle := fun (permutation : Equiv.Perm (Fin n)) (label : Fin n) =>\n          Finset.univ.filter fun (other : Fin n) =>\n            ∃ power : Fin n, (permutation ^ power.val) label = other\n        let objectCount := fun (i : ℕ) =>\n          (Finset.univ.filter fun\n            (object : Owner × (Fin n → Option (Fin n)) × Equiv.Perm (Fin n) ×\n              (Fin n → Fin (n + 1)) × (Fin n → Fin (totalExtra + 1))) =>\n            let (owner, distinguished, permutation, marks, colors) := object\n            let reserved := fun label =>\n              ∃ x, isLeast owner x label ∨ distinguished x = some label\n            hallAdmissible owner ∧\n              (∀ J, ¬ isFilter J → blockSize owner (Sum.inr J) = 0) ∧\n              (∀ x, match distinguished x with\n                | none => principalSize owner x = 0\n                | some label => owner label = some (Sum.inl x) ∧ ¬ isLeast owner x label) ∧\n              -- The images of the unused labels in increasing order encode their list.\n              (∀ label, owner (permutation label) = owner label ∧\n                (reserved label → permutation label = label)) ∧\n              (∀ label,\n                let members := cycle permutation label\n                if (∀ other ∈ members, label ≤ other) ∧ ¬ reserved label then\n                  match owner label with\n                  | none => marks label = 0 ∧ colors label = 0\n                  | some (Sum.inl _) => (marks label).val ≤ members.card ∧ colors label = 0\n                  | some (Sum.inr J) =>\n                    1 ≤ (marks label).val ∧ (marks label).val ≤ members.card ∧\n                      1 ≤ (colors label).val ∧ (colors label).val ≤ v J\n                else marks label = 0 ∧ colors label = 0) ∧\n              (Finset.univ.filter fun (x : Fin n) => 0 < principalSize owner x).card +\n                (Finset.univ.sum fun (label : Fin n) => (marks label).val) = i).card\n        ∀ t : ℕ,\n          n.factorial * ehrhartCount t =\n            (Finset.range (n + 1)).sum fun i =>\n              objectCount i * t ^ i * (1 + t) ^ (n - i)\n",
+    "state": "preparing",
+    "target_digest": "3a585e35b3734fba8d4708a3ca9a1b18d2f9a70052e354e77cccdd06e77f0b69"
+  },
+  "target_id": "proposition"
+}
