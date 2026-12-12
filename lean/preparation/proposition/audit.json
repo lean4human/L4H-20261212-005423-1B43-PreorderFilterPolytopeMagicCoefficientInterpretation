@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There are no nonempty filters in dimension zero, while nonantisymmetric relations and coincident principal filters remain admissible.",
+      "clause": "preorder-and-weights",
+      "conclusion": "Every admissible unit principal weight family proceeds to the same dilate identity, with all auxiliary weights independently variable.",
+      "definitions": "The relation on the finite coordinate set defines a filter by nonemptiness and upward closure in the relation direction used by the source.",
+      "dependencies": "This portion uses only finite sets and natural numbers from Mathlib, corresponding to the preorder and weight conventions on page two.",
+      "hypotheses": "The relation must be reflexive and transitive, and the natural weights are extended by zero to the subsets outside the filter family.",
+      "nonvacuity": "The equality relation and the zero family give an input in each dimension, and the one element relation allows a positive auxiliary weight.",
+      "quantifiers": "The dimension, relation, and weight family are universally quantified before any objects or dilations are counted.",
+      "scope_and_credit": "Warut Thawinrak posed the generalization in Problem Six dot Four and used precisely these weight domains in Theorem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal neighborhoods remain distinct terms because the row tags and names are distinct. Zero rows contribute only the origin.",
+      "clause": "minkowski-slots",
+      "conclusion": "The row system gives the two sums of trimmed simplices in Equation Three, with their separately indexed summands.",
+      "definitions": "Adjacency reads the upper set in a principal row and membership in the named subset for an auxiliary row.",
+      "dependencies": "Equation Three defines the sum. The row capacity representation of each trimmed simplex is used in the lattice count below.",
+      "hypotheses": "A principal row has weight one, and a row belonging to a subset outside the filter family has weight zero under the support condition.",
+      "nonvacuity": "Reflexivity places each coordinate in its own unit weight row, so the sum contains the origin and every coordinate unit vector.",
+      "quantifiers": "For each coordinate there is one principal row, and for each nonempty upward closed subset there is one auxiliary row.",
+      "scope_and_credit": "The polytope and its unit principal specialization come from Thawinrak. This clause fixes their representation in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate bound includes its endpoint. At dilation zero every row has zero sum, and the unique resulting point is the origin.",
+      "clause": "lattice-dilates",
+      "conclusion": "The cardinality counts lattice points in the actual scalar dilate. Nonnegative coordinates make natural representatives sufficient.",
+      "definitions": "The rows are nonnegative, vanish outside their neighborhoods, and sum coordinatewise to the candidate integer vector.",
+      "dependencies": "The definition of Ehrhart evaluation on pages one and four and the trimmed simplex in Equation Three justify these encodings.",
+      "hypotheses": "The row sum is at most its weight times the dilation. Summing these bounds gives the upper coordinate bound used by the finite enumeration.",
+      "nonvacuity": "All zero rows witness membership of the origin at every dilation, including the empty coordinate case.",
+      "quantifiers": "Each nonnegative integer dilation is evaluated, with existence of a real row decomposition tested separately for each candidate point.",
+      "scope_and_credit": "Thawinrak gives the lattice point context and a general counting formula in Theorem Three. The target counts actual dilates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Including empty principal names or invalid zero demand rows adds no restriction, because adjoining them only enlarges the eligible neighbor union.",
+      "clause": "hall-blocks",
+      "conclusion": "This is the residual Hall inequality of Equation Eleven applied to the graph in Lemma Five dot One.",
+      "definitions": "A label has at most one owner. Principal demand is its block size less one and auxiliary demand is the full block size.",
+      "dependencies": "Equation Eleven and the residual graph of Equation Forty Six supply the Hall condition after deleting the active principal names.",
+      "hypotheses": "Eligible neighbors are in the union of chosen rows and outside the set of nonempty principal names. The later distinction condition excludes singleton principal blocks.",
+      "nonvacuity": "The owner with every label unused has zero demand on all rows and satisfies every tested inequality.",
+      "quantifiers": "Every subset of the tagged rows is tested. The written condition indexes its principal and auxiliary parts separately.",
+      "scope_and_credit": "Thawinrak supplies the residual graph factors. Tagged owners give the finite interpretation of their demands in this rendition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimum allowed block size two the remaining permutation is empty, and any empty unused block yields exactly one list.",
+      "clause": "principal-and-unused-encoding",
+      "conclusion": "Removing those two labels leaves an unrestricted permutation on the rest of the block. The images of unused labels in increasing order encode their ordered list.",
+      "definitions": "The least label is found in the finite label order, and the distinguished label has the same owner and differs from that least label.",
+      "dependencies": "Equations Thirty Five and Thirty Eight connect the principal factors to a selected partner and a permutation of the remaining labels.",
+      "hypotheses": "Empty principal blocks have no distinguished label. Every nonempty block has a least and a distinct distinguished label that are fixed.",
+      "nonvacuity": "Unused labels can always be ordered. The empty coloring and marking choices leave all of their images admissible.",
+      "quantifiers": "Every principal name is checked for an optional distinguished label, and every label is checked for owner preservation under the global permutation.",
+      "scope_and_credit": "Warut Thawinrak supplies the principal factor identities. The team theorem represents the two reserved labels by a transposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty block at zero auxiliary weight would contain an orbit requiring a positive color at most zero, so such a block is empty.",
+      "clause": "cycle-decoration",
+      "conclusion": "These independently chosen decorations implement the principal and auxiliary cycle factors, and every unused or reserved label contributes zero.",
+      "definitions": "A cycle is the orbit of a label under powers of the permutation. The powers below the dimension cover the orbit because its period is at most the dimension.",
+      "dependencies": "Equation Thirty Eight gives the principal cycle marking factor. Equation Forty Eight gives the auxiliary cycle factor with its color multiplicity.",
+      "hypotheses": "A principal cycle has mark zero through its length and color zero. An auxiliary cycle has positive mark and color with their specified upper bounds.",
+      "nonvacuity": "A singleton auxiliary cycle at positive weight permits mark one and any of its available colors.",
+      "quantifiers": "Each permutation cycle is considered once at its least label, with mark and color restrictions on every label.",
+      "scope_and_credit": "The particular object model interprets Thawinrak’s factors. The fixed Trureturing theorem treats the same marked and colored cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The total statistic is at most the number of labels because the cycle lengths sum over disjoint subsets and reserved labels cover the block contributions.",
+      "clause": "statistic",
+      "conclusion": "Every active principal block contributes one plus its cycle marks. Auxiliary cycles contribute only their marks.",
+      "definitions": "The statistic is the number of nonempty principal blocks plus the sum of the marks stored at representative labels.",
+      "dependencies": "Equations Thirty Five, Thirty Eight and Forty Eight identify the exponent contributions used in the factorial scaled coefficient count.",
+      "hypotheses": "The mark of a cycle is bounded by its length, and two labels per active principal block are reserved before cycling its other labels.",
+      "nonvacuity": "With no used blocks all marks vanish and every ordering of the labels lies in the zero fiber.",
+      "quantifiers": "The count at each index is the size of the finite fiber consisting of those objects with that index as their statistic.",
+      "scope_and_credit": "The original question asks for direct natural statistic fibers. This statistic and the team theorem realize the same weight choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dilation zero leaves the constant term and its factorial count of unused orderings. With all extra weights zero there are no additional block labels in use.",
+      "clause": "magic-identity",
+      "conclusion": "The functions in the magic basis have distinct lowest degrees. Uniqueness of coefficients therefore identifies each fiber count with the factorial scaled magic coefficient.",
+      "definitions": "The sum uses the magic basis, as in Equation Seven, with coefficients given by the finite object counts.",
+      "dependencies": "Equations Seven and Eight give the magic basis and its generating polynomial. Equation Forty Six includes the empty set of active principal names and its feasible auxiliary demands, including positive auxiliary demands at positive weights.",
+      "hypotheses": "The origin and coordinate unit vectors ensure full dimension. Equality at every natural dilation determines the Ehrhart polynomial.",
+      "nonvacuity": "The one coordinate interval of length two has magic polynomial one plus its indeterminate, so the statement distinguishes positive auxiliary weights from the first request.",
+      "quantifiers": "The equality holds for every natural dilation after fixing an arbitrary admissible relation and weight family, with all indices through the dimension.",
+      "scope_and_credit": "The author’s Problem Six dot Four specifies the coefficient interpretation. The second conjunct of the fixed team theorem proves the mathematical result in its own encoding.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "84ed9d5f2ceaa73ec84efbd3316034bded6075fbf2686112cbe0bebf6adb6622",
+  "repository": "lean4human/L4H-20261212-005423-1B43-PreorderFilterPolytopeMagicCoefficientInterpretation",
+  "reviewer_operation": "site-review-5GntYC2BHGIMJ_1pfddOcI4TqDLZhfGyQYHaFIhCDjY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of Problem Six dot Four on printed and PDF page twenty-five explicitly asks to extend the factorial scaled coefficient interpretation to preorder filter polytopes. Equations One through Three and Theorem One identify the applicable weights and the polytope. The eight clauses account for the dilates, the Hall constraints, the decorations, and every coefficient. Auxiliary blocks are empty at zero weight and uniqueness in the magic basis identifies every requested coefficient. The second conjunct of the newly cited fixed Trureturing theorem establishes the weighted filter case using its decorated permutation representation.",
+  "source_digest": "b4556e680144572c22cf26b8dc259b0c115356166986fbebdb5303a438be553c",
+  "target_id": "proposition"
+}
