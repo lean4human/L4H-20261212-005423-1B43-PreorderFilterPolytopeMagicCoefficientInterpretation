@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005423-1B43-PreorderFilterPolytopeMagicCoefficientInterpretation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every preorder $\\tau$ on $[n]=\\{1,\\ldots,n\\}$ and every family of nonnegative integer weights $(v_J)_{J\\in\\mathcal F(\\tau)}$, extend the combinatorial interpretation for preorder polytopes to $Q_\\tau(\\mathbf 1,\\mathbf v)$. In the magic expansion\n$$\n\\operatorname{Ehr}(Q_\\tau(\\mathbf 1,\\mathbf v),t)\n = \\sum_{i=0}^n c_i\\,t^i(1+t)^{n-i},\n$$\ngive a direct, natural combinatorial interpretation of $n!\\,c_i$ for every $0\\le i\\le n$. The construction should recover its interpretation for $Q_\\tau$ when all the additional weights are zero.",
+          "title": "Combinatorial interpretation of magic coefficients for preorder-filter polytopes with unit principal weights",
+          "value": "A uniform object count for these coefficients describes how each extra filter and its weight affect the Ehrhart polynomial. The zero-weight specialization keeps the same principal blocks and statistic as the preorder-polytope interpretation."
+        },
+        "zh": {
+          "statement": "设 $\\tau$ 为 $[n]=\\{1,\\ldots,n\\}$ 上的任意预序，$(v_J)_{J\\in\\mathcal F(\\tau)}$ 为任意一族非负整数权重。把预序多面体的系数组合解释推广到 $Q_\\tau(\\mathbf 1,\\mathbf v)$。在魔术基展开\n$$\n\\operatorname{Ehr}(Q_\\tau(\\mathbf 1,\\mathbf v),t)\n = \\sum_{i=0}^n c_i\\,t^i(1+t)^{n-i}\n$$\n中，对每个 $0\\le i\\le n$ 的 $n!\\,c_i$ 给出直接、自然的组合解释。所有附加权重为零时，该构造应退化为它对 $Q_\\tau$ 的解释。",
+          "title": "主滤子权重全为一的预序滤子多面体魔术系数组合解释",
+          "value": "统一的对象计数说明各附加滤子及其权重如何影响 Ehrhart 多项式。附加权重全为零时，保留预序多面体解释中的主块和统计量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Warut Thawinrak"
+        ],
+        "locator": "Section Six, Problem Six dot Four, the extension to preorder-filter polytopes, page twenty-five",
+        "path": "README.md",
+        "prior_credit": "Thawinrak posed the extension and proved magic positivity in Theorem One. His formulas in Sections Four and Five supply the principal and additional filter factors used in the labelled-block model. The additional cycle colors implement the integer filter weights.",
+        "revision": "209bdaff92432a411fe52131f7b4e0aaa3c044f8",
+        "sha256": "b4556e680144572c22cf26b8dc259b0c115356166986fbebdb5303a438be553c"
+      },
+      "state": "preparing",
+      "target_digest": "3a585e35b3734fba8d4708a3ca9a1b18d2f9a70052e354e77cccdd06e77f0b69"
+    }
+  }
 }
